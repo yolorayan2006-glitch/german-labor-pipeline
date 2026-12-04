@@ -1,19 +1,20 @@
 from pathlib import Path
+from io import StringIO
 import pandas as pd
 import requests
 
-url = "https://api.worldbank.org/v2/country/DE/indicator/SL.UEM.TOTL.ZS"
-params = {"format": "JSON","per_page":100}
+url = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfst_r_lfu3rt"
+params = {"format": "SDMX-CSV", "startPeriod": "2015"}
+tag = "eurostat_lfst_r_lfu3rt"
+filename = "unemployment_raw_DE.csv"
 
-response = requests.get(url, params=params, timeout=30)
+response = requests.get(url, params=params, timeout=180)
 response.raise_for_status()
-raw_data = response.json()
 
-
-df = pd.DataFrame(raw_data[1])
-df["source_tag"] = "unemployment_germany"
+df = pd.read_csv(StringIO(response.text))
+df["source_tag"] = tag
 
 output_dir = Path("data/raw")
 output_dir.mkdir(parents=True, exist_ok=True)
-df.to_csv(output_dir / "unemployment_raw_DE.csv", index=False)
+df.to_csv(output_dir / filename, index=False)
 print("SAVED:", df.shape)
