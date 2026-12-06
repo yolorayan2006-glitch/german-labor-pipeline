@@ -24,3 +24,14 @@ CREATE TABLE IF NOT EXISTS analytics.dim_item
 );
 
 
+CREATE TABLE IF NOT EXISTS analytics.dim_time
+(
+    time_id SERIAL PRIMARY KEY,
+    time_period VARCHAR(30) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS analytics.dim_geo
+(
+    geo_id SERIAL PRIMARY KEY,
+    geo VARCHAR(30) NOT NULL UNIQUE
+);
