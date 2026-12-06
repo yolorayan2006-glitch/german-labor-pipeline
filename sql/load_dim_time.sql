@@ -1,7 +1,7 @@
-INSERT INTO analytics.dim_time (time_period) 
-SELECT time_period FROM public.unemployment_raw WHERE time_period IS NOT NULL
+INSERT INTO analytics.dim_time (time_period)
+SELECT "TIME_PERIOD"::text FROM public.unemployment_raw WHERE "TIME_PERIOD" IS NOT NULL
 UNION
-SELECT time_period FROM public.income_raw WHERE time_period IS NOT NULL
+SELECT "TIME_PERIOD"::text FROM public.income_raw WHERE "TIME_PERIOD" IS NOT NULL
 UNION
-SELECT time_period FROM public.employment_raw WHERE time_period IS NOT NULL
+SELECT "TIME_PERIOD"::text FROM public.employment_raw WHERE "TIME_PERIOD" IS NOT NULL
 ON CONFLICT (time_period) DO NOTHING;
