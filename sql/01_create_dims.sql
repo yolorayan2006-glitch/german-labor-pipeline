@@ -1,3 +1,6 @@
+
+CREATE SCHEMA IF NOT EXISTS analytics;
+
 CREATE TABLE IF NOT EXISTS analytics.dim_metric
 (
     metric_id SERIAL PRIMARY KEY,

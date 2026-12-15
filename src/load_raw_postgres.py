@@ -6,13 +6,13 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
 
-DB_NAME = "german_labor_db"
+DB_NAME = "airflow"
 DB_USER = os.getenv("DB_USER", "postgres")
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = int(os.getenv("DB_PORT", "5432"))
 DB_SCHEMA = None  # e.g. "raw"  (None = default schema)
 
-RAW_DIR = Path("data/raw")
+RAW_DIR = Path(os.getenv("RAW_DIR", "/opt/airflow/data/raw"))
 
 
 CSV_OPTIONS = {
