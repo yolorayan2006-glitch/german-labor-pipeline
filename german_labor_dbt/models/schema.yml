@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: dim_demo
+    columns:
+      - name: demo_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_geo
+    columns:
+      - name: geo_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_item
+    columns:
+      - name: item_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_metric
+    columns:
+      - name: metric_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_employment
+    columns:
+      - name: demo_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_demo')
+              field: demo_id
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_time')
+              field: time_id
+      - name: geo_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_geo')
+              field: geo_id
+      - name: metric_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_metric')
+              field: metric_id
+
+  - name: fact_income
+    columns:
+    
+      - name: time_id
+        data_tests:
+          - not_null
+      - name: geo_id
+        data_tests:
+          - not_null
+
+  - name: fact_unemployment
+    columns:
+      - name: demo_id
+        data_tests:
+          - not_null
+      - name: time_id
+        data_tests:
+          - not_null
+      - name: geo_id
+        data_tests:
+          - not_null
